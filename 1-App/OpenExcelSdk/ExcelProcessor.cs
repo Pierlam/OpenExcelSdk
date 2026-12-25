@@ -336,6 +336,7 @@ public class ExcelProcessor : ExcelProcessorBase
     /// <returns></returns>
     public int GetLastRowIndex(ExcelSheet excelSheet)
     {
+        if (excelSheet == null) return 0;
         if (!excelSheet.Rows.Any()) return 0;
 
         // Get the last row index
@@ -349,6 +350,7 @@ public class ExcelProcessor : ExcelProcessorBase
     /// <returns></returns>
     public int GetLastRowAddress(ExcelSheet excelSheet)
     {
+        if (excelSheet == null) return 0;
         if (!excelSheet.Rows.Any()) return 0;
 
         // Get the last row index
@@ -368,6 +370,7 @@ public class ExcelProcessor : ExcelProcessorBase
     /// <returns></returns>
     public int GetRowAddress(ExcelSheet excelSheet, ExcelRow excelRow)
     {
+        if (excelSheet == null) return 0;
         if (excelRow == null) return 0;
 
         // get the first cell, to have the row number (different from the row index)
@@ -389,6 +392,8 @@ public class ExcelProcessor : ExcelProcessorBase
     /// <returns></returns>
     public ExcelRow GetRowAtIndex(ExcelSheet excelSheet, int rowIndex)
     {
+        if (excelSheet == null) return null;
+
         try
         {
             var rows = excelSheet.Worksheet.Descendants<Row>();
@@ -416,35 +421,54 @@ public class ExcelProcessor : ExcelProcessorBase
 
     /// <summary>
     /// Return the number of cells of the row. If the row does not exists, return 0.
+    /// First row index is 1. 
+    /// !An index is not an address.
     /// </summary>
     /// <param name="excelSheet"></param>
     /// <param name="rowIndex"></param>
     /// <returns></returns>
     public int GetRowCellsCountAtIndex(ExcelSheet excelSheet, int rowIndex)
     {
+        if (excelSheet == null) return 0;
+
         ExcelRow excelRow = GetRowAtIndex(excelSheet, rowIndex);
         if (excelRow == null) return 0;
         return excelRow.Row.Elements<Cell>().Count();
     }
 
     /// <summary>
+    /// Get the count of cells of the row.
+    /// If the row does not exists, return 0.
+    /// </summary>
+    /// <param name="excelSheet"></param>
+    /// <param name="excelRow"></param>
+    /// <returns></returns>
+    public int GetRowCellsCount(ExcelSheet excelSheet, ExcelRow excelRow)
+    {
+        if (excelSheet== null || excelRow == null || excelRow.Row == null) return 0;
+
+        return excelRow.Row.Elements<Cell>().Count();
+    }
+
+    /// <summary>
     /// Get cells of the row.
+    /// If the row does not exists, return an empty list.
     /// </summary>
     /// <param name="excelRow"></param>
     /// <returns></returns>
     public List<ExcelCell> GetRowCells(ExcelSheet excelSheet, ExcelRow excelRow)
     {
-        List<ExcelCell> listCell =new List<ExcelCell>();
+        List<ExcelCell> excelCells =new List<ExcelCell>();
 
-        if(excelRow==null || excelRow.Row==null) return listCell;
+        if(excelSheet == null || excelRow == null || excelRow.Row==null) return excelCells;
 
         // Iterate through each cell in the row
         foreach (Cell cell in excelRow.Row.Elements<Cell>())
         {
             ExcelCell excelCell = new ExcelCell(excelSheet, cell);
-            listCell.Add(excelCell);
+            excelCells.Add(excelCell);
         }
-        return listCell;
+        return excelCells;
     }
 
     /// <summary>
@@ -454,9 +478,11 @@ public class ExcelProcessor : ExcelProcessorBase
     /// <returns></returns>
     public List<ExcelCell> GetRowCellsAtAddress(ExcelSheet excelSheet, int rowAddr)
     {
-        List<ExcelCell> listCell = new List<ExcelCell>();
+        List<ExcelCell> excelCells = new List<ExcelCell>();
 
-        if(rowAddr < 1) return listCell;
+        if (excelSheet == null) return excelCells;
+
+        if (rowAddr < 1) return excelCells;
 
         // Get the first worksheet
         SheetData sheetData = excelSheet.Worksheet.GetFirstChild<SheetData>();
@@ -466,19 +492,20 @@ public class ExcelProcessor : ExcelProcessorBase
         Row row = sheetData.Elements<Row>()
                            .FirstOrDefault(r => r.RowIndex == rowAddr);
         if(row== null)  
-            return listCell;
+            return excelCells;
 
         // Iterate through each cell in the row
         foreach (Cell cell in row.Elements<Cell>())
         {
             ExcelCell excelCell = new ExcelCell(excelSheet, cell);
-            listCell.Add(excelCell);
+            excelCells.Add(excelCell);
         }
-        return listCell;
+        return excelCells;
     }
 
     /// <summary>
     /// Return the last cell col address of the row, base1.
+    /// !The address is not the index.
     /// </summary>
     /// <param name="excelSheet"></param>
     /// <param name="rowAddr"></param>
@@ -551,12 +578,16 @@ public class ExcelProcessor : ExcelProcessorBase
 
     /// <summary>
     /// Get cells count in the sheet.
+    /// If the sheet does not exists, return 0.
     /// </summary>
     /// <param name="excelSheet"></param>
     /// <returns></returns>
     public int GetCellsCount(ExcelSheet excelSheet)
     {
+        if (excelSheet == null) return 0;
+
         SheetData sheetData = excelSheet.Worksheet.Elements<SheetData>().FirstOrDefault();
+        if (sheetData == null) return 0;
 
         // Count all cells (including empty ones that exist in XML)
         return sheetData.Elements<Row>()
@@ -600,6 +631,54 @@ public class ExcelProcessor : ExcelProcessorBase
     #endregion Get CellType
 
     #region Get CellValue as
+
+    /// <summary>
+    /// Return the cell value as a string.
+    /// If the cell does not exists, return an empty string.
+    /// </summary>
+    /// <param name="excelSheet"></param>
+    /// <param name="colAddr"></param>
+    /// <param name="rowAddr"></param>
+    /// <returns></returns>
+    public string GetCellValueAsString(ExcelSheet excelSheet, int colAddr, int rowAddr)
+    {
+        // convert the col and the rox to an excel address
+        return GetCellValueAsString(excelSheet, ExcelCellAddressUtils.ConvertAddress(colAddr, rowAddr));
+    }
+
+    /// <summary>
+    /// Return the cell value as a string.
+    /// If the cell does not exists, return an empty string.
+    /// </summary>
+    /// <param name="excelSheet"></param>
+    /// <param name="cellReference"></param>
+    /// <returns></returns>
+    public string GetCellValueAsString(ExcelSheet excelSheet, string cellReference)
+    {
+        ExcelCellValue excelCellValue = GetCellValue(excelSheet, cellReference);
+        if (excelCellValue == null) return string.Empty;
+
+        if (excelCellValue.CellType == ExcelCellType.String) return excelCellValue.StringValue;
+        if (excelCellValue.CellType == ExcelCellType.Integer) return excelCellValue.IntegerValue.ToString();
+        if (excelCellValue.CellType == ExcelCellType.Double) return excelCellValue.DoubleValue.ToString();
+        if (excelCellValue.CellType == ExcelCellType.DateOnly) return excelCellValue.DateOnlyValue.ToString();
+        if (excelCellValue.CellType == ExcelCellType.DateTime) return excelCellValue.DateTimeValue.ToString();
+
+
+        if (excelCellValue.CellType == ExcelCellType.TimeOnly)
+        {
+            if (excelCellValue.NumberFormat != null)
+            { 
+                if (excelCellValue.NumberFormat.Contains(":s")) 
+                    return excelCellValue.TimeOnlyValue.Value.ToString("hh:mm:sss"); 
+            }
+
+            return excelCellValue.TimeOnlyValue.ToString();
+        }
+
+        return string.Empty;
+    }
+
 
     //public string GetCellValueAsString(ExcelSheet excelSheet, ExcelCell excelCell)
     //public string GetCellValueAsDouble(ExcelSheet excelSheet, ExcelCell excelCell)

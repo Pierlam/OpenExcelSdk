@@ -1,15 +1,16 @@
 ﻿## 0.8.0 Release (2026-XX-XX)
 
--todo: 
+-Add GetRowCellsCount(ExcelSheet, ExcelRow): get the number of cells of the row.
 
--45 unit tests, all are green.
+-Add GetCellValueAsString(): return the cell value as a string regardless of the type.
+-47 unit tests.
 
 
 ## 0.7.1 Release (2026-03-28)
 
 -Bugs fixed:  managed excelFile.WorkbookPart.WorkbookStylesPart is null.
 
--45 unit tests, all are green.
+-45 unit tests.
 
 
 ## 0.7.0 Release (2026-03-28)
@@ -28,7 +29,7 @@
 
 -Bugs fixing
 
--43 unit tests, all are green.
+-43 unit tests.
 
 
 ## 0.6.0 Release (2026-03-12)
@@ -43,7 +44,7 @@
 
 -Bugs fixing
 
--41 unit tests, all are green.
+-41 unit tests.
 
 
 ## 0.5.0 Release (2026-01-24)
@@ -65,7 +66,7 @@
 
 -Update OpenXML SDK to the lastest available version: 3.4.1
 
--24 unit tests, all are green.
+-24 unit tests.
 
 ## 0.4.0 Release (2025-12-30)
 
@@ -79,4 +80,4 @@
 
 -Several Bugs fixed (number format,...).
 
--18 unit tests, all are green.
+-18 unit tests.

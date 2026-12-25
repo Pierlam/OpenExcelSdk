@@ -4,7 +4,7 @@ namespace OpenExcelSdk;
 
 /// <summary>
 /// Excel cell value, can manage all cases of type/value.
-/// Type/Value can be: stirng, integer, double, dateOnly,, dateTime and timeOnly.
+/// Type/Value can be: string, integer, double, dateOnly,, dateTime and timeOnly.
 /// Contains also number format used to format the display of the value.
 /// </summary>
 public class ExcelCellValue

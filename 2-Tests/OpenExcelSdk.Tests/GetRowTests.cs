@@ -49,12 +49,12 @@ public class GetRowTests: TestBase
     }
 
     [TestMethod]
-    public void GetRowCellsCount()
+    public void GetRowCellsCountAtIndex()
     {
         bool res;
         ExcelProcessor proc = new ExcelProcessor();
 
-        string filename = PathFiles + "getRowCellsCount.xlsx";
+        string filename = PathFiles + "getRowCellsCountAtIndex.xlsx";
         ExcelFile excelFile = proc.OpenExcelFile(filename);
 
         ExcelSheet excelSheet = proc.GetSheetAt(excelFile, 0);
@@ -150,8 +150,25 @@ public class GetRowTests: TestBase
         proc.CloseExcelFile(excelFile);
     }
 
-
     [TestMethod]
+    public void GetRowCellsCount()
+    {
+        bool res;
+        ExcelProcessor proc = new ExcelProcessor();
+
+        string filename = PathFiles + "getRowCellsCount.xlsx";
+        ExcelFile excelFile = proc.OpenExcelFile(filename);
+
+        ExcelSheet excelSheet = proc.GetSheetAt(excelFile, 0);
+
+        // datarow #1, has one cell
+        ExcelRow excelRow = proc.GetRowAtIndex(excelSheet, 1);
+        int nb= proc.GetRowCellsCount(excelSheet, excelRow);
+        Assert.AreEqual(1, nb);
+    }
+
+
+        [TestMethod]
     public void GetRowAddressOk()
     {
         bool res;
