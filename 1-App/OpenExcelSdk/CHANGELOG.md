@@ -1,4 +1,10 @@
-﻿## 0.8.0 Release (2026-12-25)
+﻿## 0.9.0 Release (2027-XX-XX)
+
+-Now target both runtime net8.0 and net10.0 
+
+-47 unit tests.
+
+## 0.8.0 Release (2026-12-25)
 
 -Add GetRowCellsCount(ExcelSheet, ExcelRow): get the number of cells of the row.
 
