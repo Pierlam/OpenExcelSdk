@@ -422,6 +422,7 @@ public class ExcelProcessor : ExcelProcessorBase
     /// <summary>
     /// Return the number of cells of the row. If the row does not exists, return 0.
     /// First row index is 1. 
+    /// !An index is not an address.
     /// </summary>
     /// <param name="excelSheet"></param>
     /// <param name="rowIndex"></param>
@@ -577,12 +578,16 @@ public class ExcelProcessor : ExcelProcessorBase
 
     /// <summary>
     /// Get cells count in the sheet.
+    /// If the sheet does not exists, return 0.
     /// </summary>
     /// <param name="excelSheet"></param>
     /// <returns></returns>
     public int GetCellsCount(ExcelSheet excelSheet)
     {
+        if (excelSheet == null) return 0;
+
         SheetData sheetData = excelSheet.Worksheet.Elements<SheetData>().FirstOrDefault();
+        if (sheetData == null) return 0;
 
         // Count all cells (including empty ones that exist in XML)
         return sheetData.Elements<Row>()
@@ -626,6 +631,54 @@ public class ExcelProcessor : ExcelProcessorBase
     #endregion Get CellType
 
     #region Get CellValue as
+
+    /// <summary>
+    /// Return the cell value as a string.
+    /// If the cell does not exists, return an empty string.
+    /// </summary>
+    /// <param name="excelSheet"></param>
+    /// <param name="colAddr"></param>
+    /// <param name="rowAddr"></param>
+    /// <returns></returns>
+    public string GetCellValueAsString(ExcelSheet excelSheet, int colAddr, int rowAddr)
+    {
+        // convert the col and the rox to an excel address
+        return GetCellValueAsString(excelSheet, ExcelCellAddressUtils.ConvertAddress(colAddr, rowAddr));
+    }
+
+    /// <summary>
+    /// Return the cell value as a string.
+    /// If the cell does not exists, return an empty string.
+    /// </summary>
+    /// <param name="excelSheet"></param>
+    /// <param name="cellReference"></param>
+    /// <returns></returns>
+    public string GetCellValueAsString(ExcelSheet excelSheet, string cellReference)
+    {
+        ExcelCellValue excelCellValue = GetCellValue(excelSheet, cellReference);
+        if (excelCellValue == null) return string.Empty;
+
+        if (excelCellValue.CellType == ExcelCellType.String) return excelCellValue.StringValue;
+        if (excelCellValue.CellType == ExcelCellType.Integer) return excelCellValue.IntegerValue.ToString();
+        if (excelCellValue.CellType == ExcelCellType.Double) return excelCellValue.DoubleValue.ToString();
+        if (excelCellValue.CellType == ExcelCellType.DateOnly) return excelCellValue.DateOnlyValue.ToString();
+        if (excelCellValue.CellType == ExcelCellType.DateTime) return excelCellValue.DateTimeValue.ToString();
+
+
+        if (excelCellValue.CellType == ExcelCellType.TimeOnly)
+        {
+            if (excelCellValue.NumberFormat != null)
+            { 
+                if (excelCellValue.NumberFormat.Contains(":s")) 
+                    return excelCellValue.TimeOnlyValue.Value.ToString("hh:mm:sss"); 
+            }
+
+            return excelCellValue.TimeOnlyValue.ToString();
+        }
+
+        return string.Empty;
+    }
+
 
     //public string GetCellValueAsString(ExcelSheet excelSheet, ExcelCell excelCell)
     //public string GetCellValueAsDouble(ExcelSheet excelSheet, ExcelCell excelCell)

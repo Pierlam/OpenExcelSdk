@@ -1,8 +1,8 @@
 # What is OpenExcelSdk ?
 
-OpenExcelSdk is an open-source backend .NET library to use Excel (xlsx) very easily.
+It's an open-source backend .NET library to use Excel (xlsx) very easily.
 
-It's written in C#/NET8 with VS2026. The code is covered by 43 unit tests to ensure the non-regression of incoming evolutions.
+It's written in C#/NET8 with VS2026. The code is covered by many unit tests to ensure the non-regression of incoming evolutions.
 
 The only dependency is OpenXML SDK, the official Microsoft library to work with Excel files.
 The last available version 3.5.1 is used.
@@ -113,6 +113,25 @@ ExcelSheet excelSheet= proc.GetSheetAt(excelFile, 0);
 
 //-case 3: Get a sheet by the name
 ExcelSheet excelSheet= proc.GetSheetByName(excelFile, "Sheet1");
+```
+
+## Get cells count
+
+Get the cell count of a sheet.
+
+```
+int count = proc.GetCellsCount(excelSheet);
+```
+
+Get the cell count of a row, two ways.
+
+```
+// by providing the data row
+int count = proc.GetRowCellsCount(excelSheet, excelRow);
+
+// by index, the first row index is 1
+int rowIndex=10;
+int count2= proc.GetRowCellsCountAtIndex(excelSheet, rowIndex);
 ```
 
 

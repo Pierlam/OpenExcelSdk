@@ -67,6 +67,9 @@
     <None Update="10-Files\CopyCellValueCurrencyDest2.xlsx">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="10-Files\GetCellValueAsString.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="10-Files\GetLastRowAddressOk.xlsx">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
