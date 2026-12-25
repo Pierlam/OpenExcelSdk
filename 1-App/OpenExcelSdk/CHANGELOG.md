@@ -1,15 +1,15 @@
 ﻿## 0.8.0 Release (2026-XX-XX)
 
--todo: 
+-Add GetRowCellsCount(ExcelSheet, ExcelRow): get the number of cells of the row.
 
--45 unit tests, all are green.
+-46 unit tests.
 
 
 ## 0.7.1 Release (2026-03-28)
 
 -Bugs fixed:  managed excelFile.WorkbookPart.WorkbookStylesPart is null.
 
--45 unit tests, all are green.
+-45 unit tests.
 
 
 ## 0.7.0 Release (2026-03-28)

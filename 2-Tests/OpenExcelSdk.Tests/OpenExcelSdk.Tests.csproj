@@ -76,13 +76,16 @@
     <None Update="10-Files\GetCellCurrencyRedNeg.xlsx">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="10-Files\GetRowCellsCount.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="10-Files\getRowCellsRowIndex.xlsx">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="10-Files\getRowCellsExcelRow.xlsx">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="10-Files\getRowCellsCount.xlsx">
+    <None Update="10-Files\getRowCellsCountAtIndex.xlsx">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="10-Files\get3rows.xlsx">
