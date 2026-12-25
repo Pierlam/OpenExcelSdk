@@ -1,4 +1,4 @@
-﻿## 0.8.0 Release (2026-XX-XX)
+﻿## 0.8.0 Release (2026-12-25)
 
 -Add GetRowCellsCount(ExcelSheet, ExcelRow): get the number of cells of the row.
 
